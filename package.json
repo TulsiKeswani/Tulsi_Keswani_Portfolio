@@ -1,0 +1,21 @@
+{
+  "name": "tulsi-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22 <25" },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "seed": "npm run seed -w server",
+    "inbox": "npm run inbox -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
