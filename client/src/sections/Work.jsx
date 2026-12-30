@@ -1,26 +1,14 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { lazy, useEffect, useState } from "react";
-import { projects as bundled } from "../../../shared/content.js";
+import { lazy, useState } from "react";
+import data from "../../../data/portfolio.json";
 import { scenarios } from "../three/scenarios.js";
 import Icon from "../ui/Icon.jsx";
 import Reveal from "../ui/Reveal.jsx";
 import Scene from "../ui/Scene.jsx";
 
+const featured = data.projects.filter((p) => p.featured);
+const rest = data.projects.filter((p) => !p.featured);
 const ImpactGraph = lazy(() => import("../three/ImpactGraph.jsx"));
-
-// Paint the bundled copy at once, then take whatever the API has.
-function useProjects() {
-  const [projects, setProjects] = useState(bundled);
-  useEffect(() => {
-    const stop = new AbortController();
-    fetch("/api/projects", { signal: stop.signal })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((list) => list.length && setProjects(list))
-      .catch(() => {});
-    return () => stop.abort();
-  }, []);
-  return projects;
-}
 
 function Details({ project }) {
   return (
@@ -88,8 +76,6 @@ function Card({ project, delay }) {
 }
 
 export default function Work() {
-  const projects = useProjects();
-  const [featured, rest] = [projects.filter((p) => p.featured), projects.filter((p) => !p.featured)];
   return (
     <section className="wrap section" id="work">
       <Reveal as="h2">Selected work</Reveal>

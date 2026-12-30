@@ -170,8 +170,6 @@ form { display: grid; gap: 20px; justify-items: start; position: relative; }
 label { display: grid; gap: 8px; width: 100%; font-weight: 500; }
 label input, textarea { width: 100%; padding: 14px 16px; border: 1px solid #57546f; border-radius: 14px; background: #21202e; font-weight: 400; resize: vertical; transition: border-color .25s; }
 label input:hover, textarea:hover { border-color: var(--lilac); }
-[aria-invalid="true"] { border-color: var(--pink) !important; }
-.field-error { color: #ff9dd4; font-size: 15px; }
 .contact .form-status { margin: 0; min-height: 1.6em; font-size: 1rem; color: var(--text); }
 footer { display: flex; align-items: center; justify-content: space-between; margin-top: clamp(60px, 9vw, 120px); padding-block: 28px; }
 footer .social { color: var(--text); }

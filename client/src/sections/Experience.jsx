@@ -1,8 +1,10 @@
 import { motion, useScroll } from "motion/react";
 import { useRef } from "react";
-import { profile, timeline } from "../../../shared/content.js";
+import data from "../../../data/portfolio.json";
 import Icon from "../ui/Icon.jsx";
 import Reveal from "../ui/Reveal.jsx";
+
+const { profile, timeline } = data;
 
 export default function Experience() {
   const list = useRef(null);

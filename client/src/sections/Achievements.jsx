@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
-import { certifications } from "../../../shared/content.js";
+import data from "../../../data/portfolio.json";
 import Icon from "../ui/Icon.jsx";
 import Reveal, { ease } from "../ui/Reveal.jsx";
+
+const { certifications } = data;
 
 // A repeating sine path, wide enough to slide forever.
 const wave = (amp, len) => {

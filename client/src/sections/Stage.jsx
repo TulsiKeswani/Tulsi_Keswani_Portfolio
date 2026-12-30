@@ -1,10 +1,11 @@
 import { motion, useReducedMotion } from "motion/react";
 import { lazy, useEffect, useRef } from "react";
-import { profile, stack } from "../../../shared/content.js";
+import data from "../../../data/portfolio.json";
 import Icon from "../ui/Icon.jsx";
 import { ease } from "../ui/Reveal.jsx";
 import Scene from "../ui/Scene.jsx";
 
+const { profile, stack } = data;
 const StackScene = lazy(() => import("../three/StackScene.jsx"));
 const lines = ["Hi,", "I’m Tulsi Keswani,", "Full Stack Developer"];
 

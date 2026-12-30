@@ -1,8 +1,9 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
-import { profile } from "../../../shared/content.js";
+import data from "../../../data/portfolio.json";
 import Icon from "./Icon.jsx";
 
+const { profile } = data;
 const links = [
   ["Stack", "#stack"],
   ["Work", "#work"],
